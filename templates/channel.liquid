@@ -98,7 +98,10 @@
   "name": "t:settings_schema.intranet_templates.channel_name",
   "description": "t:settings_schema.intranet_templates.channel_description",
   "thumb_url": "images/theme/${lang}/channel.png",
-  "sub_page_templates": ["channel", "page"],
+  "sub_page_templates": [
+    "channel",
+    "page"
+  ],
   "settings": [
     {
       "id": "icon",
@@ -111,7 +114,8 @@
       "id": "tags",
       "type": "tag_picker",
       "multiple": true,
-      "label": "t:settings_schema.intranet_templates.shared_tags_label"
+      "label": "t:settings_schema.intranet_templates.shared_tags_label",
+      "to_markdown": true
     },
     {
       "id": "thumb_image_url",
@@ -123,7 +127,8 @@
     {
       "id": "description",
       "type": "textarea",
-      "label": "t:settings_schema.intranet_templates.shared_description_label"
+      "label": "t:settings_schema.intranet_templates.shared_description_label",
+      "to_markdown": true
     }
   ]
 }

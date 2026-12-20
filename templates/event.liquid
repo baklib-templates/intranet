@@ -23,7 +23,8 @@
     </div>
 
     <!--Tags-->
-    {% if page.settings.tags.size > 0 %}
+    {% assign tags_size = page.settings.tags | size %}
+    {% if tags_size > 0 %}
       <div class="flex items-center py-4 mt-4 space-x-2 text-xs font-light md:mt-8 shrink-0 ">
           <p>{{ 'generic.tags' | t }}：</p>
           {% for tag in page.settings.tags %}
@@ -75,7 +76,8 @@
 
   <!-- Comments list -->
   <div data-controller="load_more">
-    <h4 class="mb-2 font-bold "> {{ 'generic.comments_count' | t: count: page.comments.size }} </h4>
+    {% assign page_comments_count = page.comments | size %}
+    <h4 class="mb-2 font-bold "> {{ 'generic.comments_count' | t: count: page_comments_count }} </h4>
     <!-- Comments (1st level) -->
     {% assign answers = page.comments | roots  %}
     <ul id="page_{{ page.id }}_replies_list" data-load_more-target="container">
@@ -99,64 +101,80 @@
 
 <!--/ article-->
 {% schema %}
+{
+  "name": "t:settings_schema.intranet_templates.event_name",
+  "thumb_url": "images/theme/${lang}/event.png",
+  "description": "t:settings_schema.intranet_templates.event_description",
+  "sub_page_templates": [],
+  "settings": [
     {
-    "name": "t:settings_schema.intranet_templates.event_name",
-    "thumb_url": "images/theme/${lang}/event.png",
-    "description": "t:settings_schema.intranet_templates.event_description",
-    "sub_page_templates": [],
-    "settings": [
+      "id": "type",
+      "type": "select",
+      "default": "0",
+      "choices": [
         {
-          "id": "type",
-          "type": "select",
-          "default": "0",
-          "choices": [
-            {"label":"t:settings_schema.intranet_templates.shared_type_choice_blog","value":"0"},
-            {"label":"t:settings_schema.intranet_templates.shared_type_choice_project","value":"1"},
-            {"label":"t:settings_schema.intranet_templates.shared_type_choice_other","value":"2"}
-          ],
-          "label": "t:settings_schema.intranet_templates.shared_type_label"
+          "label": "t:settings_schema.intranet_templates.shared_type_choice_blog",
+          "value": "0"
         },
         {
-          "id": "tags",
-          "type": "tag_picker",
-          "multiple": true,
-          "label": "t:settings_schema.intranet_templates.shared_tags_label"
+          "label": "t:settings_schema.intranet_templates.shared_type_choice_project",
+          "value": "1"
         },
         {
-          "id": "date",
-          "type": "date",
-          "label": "t:settings_schema.intranet_templates.shared_event_date_label"
-        },
-        {
-          "id": "thumb_url",
-          "type": "image_picker",
-          "ratio": "6:4",
-          "width": 400,
-          "label": "t:settings_schema.intranet_templates.shared_thumb_image_label"
-        },
-        {
-          "id": "title",
-          "type": "text",
-          "placeholder": "",
-          "label": "t:settings_schema.intranet_templates.shared_title_label",
-          "info": "t:settings_schema.intranet_templates.shared_title_info"
-        },
-        {
-          "id": "description",
-          "type": "text",
-          "placeholder": "",
-          "label": "t:settings_schema.intranet_templates.shared_description_text_label",
-          "info": "t:settings_schema.intranet_templates.shared_description_text_info"
-        },
-        {
-          "id": "content",
-          "type": "richtext",
-          "label": "t:settings_schema.intranet_templates.shared_content_label"
+          "label": "t:settings_schema.intranet_templates.shared_type_choice_other",
+          "value": "2"
         }
-    ],
-    "user_creatable": true,
-    "user_editable": true,
-    "user_deletable": true,
-    "user_permitted_attributes": ["title", "content"]
+      ],
+      "label": "t:settings_schema.intranet_templates.shared_type_label"
+    },
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "label": "t:settings_schema.intranet_templates.shared_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "date",
+      "type": "date",
+      "label": "t:settings_schema.intranet_templates.shared_event_date_label"
+    },
+    {
+      "id": "thumb_url",
+      "type": "image_picker",
+      "ratio": "6:4",
+      "width": 400,
+      "label": "t:settings_schema.intranet_templates.shared_thumb_image_label"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.intranet_templates.shared_title_label",
+      "info": "t:settings_schema.intranet_templates.shared_title_info",
+      "to_markdown": true
+    },
+    {
+      "id": "description",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.intranet_templates.shared_description_text_label",
+      "info": "t:settings_schema.intranet_templates.shared_description_text_info",
+      "to_markdown": true
+    },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.intranet_templates.shared_content_label",
+      "to_markdown": true
     }
+  ],
+  "user_creatable": true,
+  "user_editable": true,
+  "user_deletable": true,
+  "user_permitted_attributes": [
+    "title",
+    "content"
+  ]
+}
 {% endschema %}

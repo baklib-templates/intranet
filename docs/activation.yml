@@ -1,0 +1,8 @@
+apply: site_pages
+page_template: index
+ask_path: -/search
+arrangements:
+  - key: internal_portal
+    rule: hierarchy
+    title: 内部门户栏目
+    description: 按公司动态、活动、FAQ、手册与讨论分区组织，默认保持私有访问。

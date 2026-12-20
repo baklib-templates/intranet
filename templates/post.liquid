@@ -35,7 +35,8 @@
           </article>
 
           <!--Tags-->
-          {% if page.settings.tags.size > 0 %}
+          {% assign tags_size = page.settings.tags | size %}
+          {% if tags_size > 0 %}
             <div class="flex items-center py-4 mt-4 space-x-2 text-xs font-light md:mt-8 shrink-0 ">
                 <p>{{ 'generic.tags' | t }}：</p>
                 {% for tag in page.settings.tags %}
@@ -51,7 +52,7 @@
 
           <!-- Upvotes button -->
           <div class="flex justify-center mx-auto mt-12 border-t">
-            <div class="shrink-0 mt-4" x-data="{ posted_feedback: {{ page.visitor_posted_feedback }}, feedback_count: {{ page | feedback_type_count: site.settings.feedback_useful_type }}  } ">
+            <div class="shrink-0 mt-4" x-data="{ posted_feedback: {{ page.visitor_posted_feedback | present? }}, feedback_count: {{ page | feedback_type_count: site.settings.feedback_useful_type }}  } ">
               <div x-show="posted_feedback == true" @click="posted_feedback=false;feedback_count--" x-cloak>
                 {% form_tag 'delete_feedback', page: page, useful_type: site.settings.feedback_useful_type %}
                   <div class="shrink-0">
@@ -137,32 +138,40 @@
 
 <!--/ article-->
 {% schema %}
-  {
-    "name": "t:settings_schema.intranet_templates.post_name",
-    "description": "t:settings_schema.intranet_templates.post_description",
-    "thumb_url": "images/theme/${lang}/page.png",
-    "sub_page_templates": ["post"],
-    "settings": [
-        {
-          "id": "tags",
-          "type": "tag_picker",
-          "multiple": true,
-          "label": "t:settings_schema.intranet_templates.shared_tags_label"
-        },
-        {
-          "id": "title",
-          "type": "text",
-          "label": "t:settings_schema.intranet_templates.shared_title_label"
-        },
-        {
-          "id": "content",
-          "type": "richtext",
-          "label": "t:settings_schema.intranet_templates.shared_content_label"
-        }
-    ],
-    "user_creatable": true,
-    "user_editable": true,
-    "user_deletable": true,
-    "user_permitted_attributes": ["title", "content"]
-  }
+{
+  "name": "t:settings_schema.intranet_templates.post_name",
+  "description": "t:settings_schema.intranet_templates.post_description",
+  "thumb_url": "images/theme/${lang}/page.png",
+  "sub_page_templates": [
+    "post"
+  ],
+  "settings": [
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "label": "t:settings_schema.intranet_templates.shared_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "t:settings_schema.intranet_templates.shared_title_label",
+      "to_markdown": true
+    },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.intranet_templates.shared_content_label",
+      "to_markdown": true
+    }
+  ],
+  "user_creatable": true,
+  "user_editable": true,
+  "user_deletable": true,
+  "user_permitted_attributes": [
+    "title",
+    "content"
+  ]
+}
 {% endschema %}

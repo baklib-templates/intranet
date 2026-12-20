@@ -66,29 +66,33 @@
 
 {% schema %}
 {
-    "name": "t:settings_schema.intranet_templates.events_name",
-    "description": "t:settings_schema.intranet_templates.events_description",
-    "thumb_url": "images/theme/${lang}/events.png",
-    "sub_page_templates": ["event"],
-    "settings": [
-        {
-            "id": "icon",
-            "type": "image_picker",
-            "ratio": "1:1",
-            "width": 100,
-            "label": "t:settings_schema.intranet_templates.shared_icon_label"
-        },
-        {
-            "id": "tags",
-            "type": "tag_picker",
-            "multiple": true,
-            "label": "t:settings_schema.intranet_templates.shared_tags_label"
-        },
-        {
-            "id": "description",
-            "type": "textarea",
-            "label": "t:settings_schema.intranet_templates.shared_description_label"
-        }
-    ]
+  "name": "t:settings_schema.intranet_templates.events_name",
+  "description": "t:settings_schema.intranet_templates.events_description",
+  "thumb_url": "images/theme/${lang}/events.png",
+  "sub_page_templates": [
+    "event"
+  ],
+  "settings": [
+    {
+      "id": "icon",
+      "type": "image_picker",
+      "ratio": "1:1",
+      "width": 100,
+      "label": "t:settings_schema.intranet_templates.shared_icon_label"
+    },
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "label": "t:settings_schema.intranet_templates.shared_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": "t:settings_schema.intranet_templates.shared_description_label",
+      "to_markdown": true
+    }
+  ]
 }
 {% endschema %}

@@ -26,7 +26,8 @@
           {{ page.settings.content | sanitize_html }}
         </div>
         <!--Tags-->
-        {% if page.settings.tags.size > 0 %}
+        {% assign tags_size = page.settings.tags | size %}
+        {% if tags_size > 0 %}
           <div class="flex items-center py-4 mt-4 space-x-2 text-xs font-light md:mt-8 shrink-0 ">
               <p>{{ 'generic.tags' | t }} </p>
               {% for tag in page.settings.tags %}
@@ -54,66 +55,75 @@
 
 <!--/ article-->
 {% schema %}
+{
+  "name": "t:settings_schema.intranet_templates.product_name",
+  "thumb_url": "images/theme/${lang}/page.png",
+  "description": "t:settings_schema.intranet_templates.product_description",
+  "sub_page_templates": [
+    "post"
+  ],
+  "settings": [
     {
-    "name": "t:settings_schema.intranet_templates.product_name",
-    "thumb_url": "images/theme/${lang}/page.png",
-    "description": "t:settings_schema.intranet_templates.product_description",
-    "sub_page_templates": ["post"],
-    "settings": [
-        {
-          "id": "thumb_url",
-          "type": "image_picker",
-          "ratio": "6:4",
-          "width": 400,
-          "label": "t:settings_schema.intranet_templates.shared_thumb_image_label"
-        },
-        {
-          "id": "title",
-          "type": "text",
-          "placeholder": "",
-          "label": "t:settings_schema.intranet_templates.shared_title_label",
-          "info": "t:settings_schema.intranet_templates.shared_title_info"
-        },
-        {
-          "id": "description",
-          "type": "text",
-          "placeholder": "",
-          "label": "t:settings_schema.intranet_templates.shared_description_text_label",
-          "info": "t:settings_schema.intranet_templates.shared_description_text_info"
-        },
-        {
-          "id": "tags",
-          "type": "tag_picker",
-          "multiple": true,
-          "label": "t:settings_schema.intranet_templates.shared_tags_label"
-        },
-        {
-          "id": "rate",
-          "type": "number",
-          "min": 0,
-          "max": 10,
-          "step": 0.5,
-          "default": 4.5,
-          "label": "t:settings_schema.intranet_templates.shared_rate_label"
-        },
-        {
-          "id": "price",
-          "type": "number",
-          "min": 0,
-          "max": 10000,
-          "step": 0.01,
-          "default": 35.6,
-          "label": "t:settings_schema.intranet_templates.shared_price_label"
-        },
-        {
-          "id": "content",
-          "type": "richtext",
-          "label": "t:settings_schema.intranet_templates.shared_content_label"
-        }
-    ],
-    "user_creatable": true,
-    "user_editable": true,
-    "user_deletable": true,
-    "user_permitted_attributes": ["title", "content"]
+      "id": "thumb_url",
+      "type": "image_picker",
+      "ratio": "6:4",
+      "width": 400,
+      "label": "t:settings_schema.intranet_templates.shared_thumb_image_label"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.intranet_templates.shared_title_label",
+      "info": "t:settings_schema.intranet_templates.shared_title_info",
+      "to_markdown": true
+    },
+    {
+      "id": "description",
+      "type": "text",
+      "placeholder": "",
+      "label": "t:settings_schema.intranet_templates.shared_description_text_label",
+      "info": "t:settings_schema.intranet_templates.shared_description_text_info",
+      "to_markdown": true
+    },
+    {
+      "id": "tags",
+      "type": "tag_picker",
+      "multiple": true,
+      "label": "t:settings_schema.intranet_templates.shared_tags_label",
+      "to_markdown": true
+    },
+    {
+      "id": "rate",
+      "type": "number",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "default": 4.5,
+      "label": "t:settings_schema.intranet_templates.shared_rate_label"
+    },
+    {
+      "id": "price",
+      "type": "number",
+      "min": 0,
+      "max": 10000,
+      "step": 0.01,
+      "default": 35.6,
+      "label": "t:settings_schema.intranet_templates.shared_price_label"
+    },
+    {
+      "id": "content",
+      "type": "richtext",
+      "label": "t:settings_schema.intranet_templates.shared_content_label",
+      "to_markdown": true
     }
+  ],
+  "user_creatable": true,
+  "user_editable": true,
+  "user_deletable": true,
+  "user_permitted_attributes": [
+    "title",
+    "content"
+  ]
+}
 {% endschema %}
