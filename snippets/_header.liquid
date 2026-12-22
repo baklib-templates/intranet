@@ -54,7 +54,7 @@
                             <div class="py-4 px-2">
                                 <!-- Recent searches -->
                                 <div class="mb-3 last:mb-0">
-                                    <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase px-2 mb-2">Recent pages</div>
+                                    <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase px-2 mb-2">最近更新</div>
                                     <ul class="text-sm">
                                         {% for item in recent_pages %}
                                         <li>
@@ -70,7 +70,7 @@
                                 </div>
                                 <!-- Recent pages -->
                                 <div class="mb-3 last:mb-0">
-                                    <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase px-2 mb-2">Recent tags</div>
+                                    <div class="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase px-2 mb-2">常用标签</div>
                                     <ul class="text-sm flex">
                                         {% for tag in site.tags | limit: 5 %}
                                         <li class="flex-1">

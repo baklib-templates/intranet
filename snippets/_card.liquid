@@ -7,7 +7,8 @@
   <h2 class="my-3 text-lg font-bold md:text-2xl text-slate-800 dark:text-slate-100 hover:underline">
     <a href="{{ page.path }}" class="block">{{ page.settings.title }}</a>
   </h2>
-  {%- if page.settings.thumb_image_url and page.settings.thumb_image_url.size > 0 -%}
+  {%- assign thumb_size = page.settings.thumb_image_url | size -%}
+  {%- if page.settings.thumb_image_url and thumb_size > 0 -%}
     <div class="overflow-hidden border rounded">
       <a href="{{ page.path }}" class="block">
         <img class="w-full transition-all duration-500 ease-in-out scale-100 hover:scale-110" src="{{ page.settings.thumb_image_url }}" />
