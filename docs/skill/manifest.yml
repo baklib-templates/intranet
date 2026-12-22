@@ -1,0 +1,140 @@
+skill:
+  version: 2
+  preset: intranet
+  writer: site_pages
+  summary: 内部活动、公告、讨论和资料，默认保持私有访问。
+  home:
+    template: index
+    hero_fields: []
+    slots: 0
+  navigation: {}
+  site_fields:
+  - logo_url
+  - default_avatar
+  - hot_tags
+  - is_allow_author
+  - is_allow_feedback
+  - feedback_useful_type
+  - slogan
+  - description
+  - copyright_info
+  page_types:
+  - template: changelog
+    role: changelog
+    writable:
+    - icon
+    - tags
+    - description
+  - template: channel
+    role: channel
+    writable:
+    - icon
+    - tags
+    - thumb_image_url
+    - description
+  - template: create_answer_reply_success_turbo_stream
+    role: create_answer_reply_success_turbo_stream
+    writable: []
+  - template: create_post_error_turbo_stream
+    role: create_post_error_turbo_stream
+    writable: []
+  - template: create_reply_success_turbo_stream
+    role: create_reply_success_turbo_stream
+    writable: []
+  - template: destroy_reply_success_turbo_stream
+    role: destroy_reply_success_turbo_stream
+    writable: []
+  - template: event
+    role: event
+    writable:
+    - type
+    - tags
+    - date
+    - thumb_url
+    - title
+    - description
+    - content
+  - template: events
+    role: events
+    writable:
+    - icon
+    - tags
+    - description
+  - template: faqs
+    role: faqs
+    writable:
+    - icon
+    - tags
+    - description
+  - template: forum
+    role: forum
+    writable:
+    - icon
+    - tags
+    - description
+  - template: index
+    role: index
+    writable:
+    - icon
+  - template: page
+    role: page
+    writable:
+    - type
+    - tags
+    - thumb_url
+    - title
+    - description
+    - content
+  - template: post
+    role: post
+    writable:
+    - tags
+    - title
+    - content
+  - template: product
+    role: product
+    writable:
+    - thumb_url
+    - title
+    - description
+    - tags
+    - rate
+    - price
+    - content
+  - template: products
+    role: products
+    writable:
+    - icon
+    - tags
+    - description
+  - template: search
+    role: search
+    writable: []
+  - template: tag
+    role: tag
+    writable: []
+  - template: toast_error_turbo_stream
+    role: toast_error_turbo_stream
+    writable: []
+  limits:
+    channels: 20
+    pages: 100
+  industries: []
+  content_model:
+    hierarchy:
+    - channel
+    - page
+    body_field: content
+    default_access: private
+    source_of_truth: members
+    boundaries:
+    - 不公开内部资料，不伪造员工身份
+  customization:
+    mode: organization_candidate
+    protected:
+    - content_model
+    - source_references
+    - permissions
+    - identity
+    - forms
+    - dam_references

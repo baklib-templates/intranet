@@ -1,0 +1,43 @@
+{
+  "id": "intranet",
+  "version": "2.0.1",
+  "description": "企业内部门户：内部活动、公告、讨论和资料，默认保持私有访问。",
+  "skills": [
+    {
+      "source": "baklib-tools/skills",
+      "ids": [
+        "baklib-theme-dev",
+        "baklib-bke-markdown"
+      ]
+    }
+  ],
+  "developmentNotes": "官方 community 模板 `intranet`，线上 theme_id `4x1s96`。内容层级：channel → page，正文语义字段：`content`，默认首页布局：`index`。已支持 `llms_txt_extra` 扩展与 `docs/skill` v2 协议。已知边界：不公开内部资料，不伪造员工身份；AI 问答入口仅在组织与站点显式开启后渲染（R14 规范）；Liquid 模板严禁在 `if` 中直接访问 `.size` 属性，统一使用 `| size` 过滤器先赋值。",
+  "workflow": [
+    "在主题目录 community/intranet 启动本地预览：baklib theme dev",
+    "打开 /!admin 选择目标站点并开启「同步模版到预览」",
+    "用 baklib theme preview set --path / --vars '{...}' 写入演示参数（勿让用户手填面板）",
+    "用 baklib theme preview url --path / 打开预览并验收桌面/移动端与 .md / llms.txt 出口"
+  ],
+  "prerequisites": [
+    "已安装 @baklib/baklib-cli（baklib）并配置访问密钥（环境变量或 baklib config）",
+    "遵循 baklib-theme-dev 规范与 Liquid .size 禁令",
+    "涉及真实媒体资源时先通过 DAM / find_assets 获取引用，禁止写入外部伪造地址"
+  ],
+  "relatedSkills": [
+    {
+      "id": "baklib-theme-dev",
+      "when": "修改 .liquid 模板、settings_schema.json、locales 与预览配置时"
+    },
+    {
+      "id": "baklib-bke-markdown",
+      "when": "编写或校对种子富文本、片段与知识库 Markdown 时"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-22",
+      "notes": "24 创第 3 步源码体检反哺：沉淀 template.json、对齐主库注册表与 Skill v2、封堵 R14 AI 穿透并清洗种子语言与占位符。"
+    }
+  ]
+}

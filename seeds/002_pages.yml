@@ -23,7 +23,7 @@ pages:
             type: "0"
             title: "Employee handbook — getting started"
             description: "A sample article living under Channel."
-            thumb_url: "images/content.png"
+            thumb_url: "images/post-thumb.jpg"
             content: "<p>This is placeholder content for your handbook. Replace it from the page editor.</p>"
         - name: "IT acceptable use policy"
           slug: "acceptable-use-policy"
